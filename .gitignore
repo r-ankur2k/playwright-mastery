@@ -1,2 +1,41 @@
-﻿.git_backup_*
+﻿# Git
 .git/
+.git_backup_*
+
+# OS junk
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Node (if a build is ever added)
+node_modules/
+
+# Build output
+dist/
+build/
+out/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Temp files
+*.tmp
+*.temp
+
+# Test coverage
+coverage/
