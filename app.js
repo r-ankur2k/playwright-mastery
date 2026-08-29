@@ -347,6 +347,10 @@
   // --- Sidebar Toggle ----------------------------------------------
   const SIDEBAR_KEY = "pw_sidebar_collapsed";
   const isMobile = () => window.matchMedia("(max-width: 960px)").matches;
+  // Phones are narrower than tablets; used to decide the default state so a
+  // drawer doesn't cover content on first load on a phone, while tablets and
+  // desktops open by default.
+  const isPhone = () => window.matchMedia("(max-width: 600px)").matches;
   function applySidebarState(btn) {
     const collapsed = document.body.classList.contains("sidebar-collapsed");
     // 'active' means the sidebar is OPEN (accent shown); reverse of collapsed.
@@ -356,11 +360,12 @@
     const btn = $("#sidebarToggle");
     const scrim = $("#sidebarScrim");
     if (!btn) return;
-    // Default to open (nav bar open). Only keep it collapsed if the user
-    // explicitly saved the collapsed preference.
+    // Default: open on desktop and tablet, closed only on phones (so the
+    // drawer doesn't cover content on first load on a phone). Only honor a
+    // saved preference.
     let saved = localStorage.getItem(SIDEBAR_KEY);
     if (saved === null) {
-      saved = "false";
+      saved = isPhone() ? "true" : "false";
     }
     if (saved === "true") {
       document.body.classList.add("sidebar-collapsed");
