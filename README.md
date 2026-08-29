@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🎭 Playwright Mastery
+# 🎭 Playwright Mastery (Vibe Coded Website)
 
 ### From Basics to Advanced — A Complete 463-Topic Interactive Guide
 
