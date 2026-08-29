@@ -349,16 +349,18 @@
   const isMobile = () => window.matchMedia("(max-width: 960px)").matches;
   function applySidebarState(btn) {
     const collapsed = document.body.classList.contains("sidebar-collapsed");
-    btn.classList.toggle("active", collapsed);
+    // 'active' means the sidebar is OPEN (accent shown); reverse of collapsed.
+    btn.classList.toggle("active", !collapsed);
   }
   function initSidebarToggle() {
     const btn = $("#sidebarToggle");
     const scrim = $("#sidebarScrim");
     if (!btn) return;
-    // Persist the desktop preference; on mobile default to the drawer closed.
+    // Default to open (nav bar open). Only keep it collapsed if the user
+    // explicitly saved the collapsed preference.
     let saved = localStorage.getItem(SIDEBAR_KEY);
     if (saved === null) {
-      saved = isMobile() ? "true" : "false";
+      saved = "false";
     }
     if (saved === "true") {
       document.body.classList.add("sidebar-collapsed");

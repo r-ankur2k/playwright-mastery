@@ -737,16 +737,20 @@ mark.hit {
   place-items: center;
   transition: all .25s cubic-bezier(0.4, 0, 0.2, 1);
 }
+/* When the sidebar is open on desktop, tuck the toggle at the sidebar's
+   right edge so it never overlaps the sidebar content / nav items. */
+body:not(.sidebar-collapsed) .floating-sidebar-toggle {
+  left: calc(340px + 16px);
+}
 .floating-sidebar-toggle svg { width: 22px; height: 22px; }
 .floating-sidebar-toggle:hover {
-  transform: translateY(-3px) scale(1.06);
   background: var(--accent-soft);
   border-color: var(--accent);
   color: var(--accent);
-  box-shadow: 0 10px 25px rgba(108, 92, 231, 0.25);
+  box-shadow: 0 6px 18px rgba(108, 92, 231, 0.28);
 }
-.floating-sidebar-toggle.active,
-body.sidebar-collapsed .floating-sidebar-toggle {
+/* 'active' = sidebar is OPEN -> filled accent. Closed state stays surface. */
+.floating-sidebar-toggle.active {
   background: var(--accent);
   color: #ffffff;
   border-color: var(--accent);
@@ -853,6 +857,10 @@ body.sidebar-collapsed .floating-sidebar-toggle {
   .detail-block { padding: 16px 16px 18px; }
   pre { padding: 16px 14px; }
 
-  /* Floating toggle: nudge inward on mobile */
-  .floating-sidebar-toggle { left: 16px; bottom: 20px; }
+  /* Floating toggle: nudge inward on mobile (keeps it clear of the drawer) */
+  .floating-sidebar-toggle,
+  body:not(.sidebar-collapsed) .floating-sidebar-toggle {
+    left: 16px;
+    bottom: 20px;
+  }
 }
