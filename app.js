@@ -346,23 +346,57 @@
 
   // --- Sidebar Toggle ----------------------------------------------
   const SIDEBAR_KEY = "pw_sidebar_collapsed";
+  const isMobile = () => window.matchMedia("(max-width: 960px)").matches;
+  function applySidebarState(btn) {
+    const collapsed = document.body.classList.contains("sidebar-collapsed");
+    btn.classList.toggle("active", collapsed);
+  }
   function initSidebarToggle() {
     const btn = $("#sidebarToggle");
+    const scrim = $("#sidebarScrim");
     if (!btn) return;
-    const isCollapsed = localStorage.getItem(SIDEBAR_KEY) === "true";
-    if (isCollapsed) {
-      document.body.classList.add("sidebar-collapsed");
-      btn.classList.add("active");
+    // Persist the desktop preference; on mobile default to the drawer closed.
+    let saved = localStorage.getItem(SIDEBAR_KEY);
+    if (saved === null) {
+      saved = isMobile() ? "true" : "false";
     }
-    btn.addEventListener("click", () => {
+    if (saved === "true") {
+      document.body.classList.add("sidebar-collapsed");
+    }
+    applySidebarState(btn);
+
+    const toggle = () => {
       const collapsed = document.body.classList.toggle("sidebar-collapsed");
-      btn.classList.toggle("active", collapsed);
       localStorage.setItem(SIDEBAR_KEY, collapsed ? "true" : "false");
-    });
+      applySidebarState(btn);
+    };
+
+    btn.addEventListener("click", toggle);
     document.addEventListener("keydown", e => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "b") {
         e.preventDefault();
-        btn.click();
+        toggle();
+      }
+    });
+
+    // Close the drawer when tapping the scrim on mobile.
+    if (scrim) {
+      scrim.addEventListener("click", () => {
+        if (!document.body.classList.contains("sidebar-collapsed")) {
+          document.body.classList.add("sidebar-collapsed");
+          localStorage.setItem(SIDEBAR_KEY, "true");
+          applySidebarState(btn);
+        }
+      });
+    }
+
+    // Close the drawer after selecting a topic on mobile.
+    document.addEventListener("click", e => {
+      if (!isMobile()) return;
+      if (e.target.closest && e.target.closest(".nav-item")) {
+        document.body.classList.add("sidebar-collapsed");
+        localStorage.setItem(SIDEBAR_KEY, "true");
+        applySidebarState(btn);
       }
     });
   }

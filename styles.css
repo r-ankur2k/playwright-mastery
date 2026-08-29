@@ -778,10 +778,73 @@ body.sidebar-collapsed .floating-sidebar-toggle {
 }
 .sidebar::-webkit-scrollbar-track, pre::-webkit-scrollbar-track { background: transparent; }
 
+/* Mobile drawer scrim (hidden on desktop) */
+.sidebar-scrim {
+  display: none;
+}
+
 /* Responsive */
 @media (max-width: 960px) {
+  /* Keep content full-width in both states on mobile (fixes specificity overlap) */
   .layout { grid-template-columns: 1fr; }
-  .sidebar { position: static; height: auto; max-height: 50vh; }
+  body.sidebar-collapsed .layout { grid-template-columns: 1fr; }
+
+  /* Turn the sidebar into a sliding overlay drawer, fixed below the top bar */
+  .sidebar {
+    position: fixed;
+    top: 73px;
+    left: 0;
+    bottom: 0;
+    width: min(340px, 85vw);
+    height: calc(100vh - 73px);
+    max-height: none;
+    z-index: 910;
+    padding: 20px 14px 60px;
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    box-shadow: 8px 0 28px rgba(0, 0, 0, 0.18);
+    transform: translateX(0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.22s ease, visibility 0.22s ease;
+  }
+  body.sidebar-collapsed .sidebar {
+    transform: translateX(-105%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    padding: 20px 14px 60px;
+    overflow-y: auto;
+    border-right: 1px solid var(--border);
+    box-shadow: none;
+  }
+
+  /* Scrim (dim backdrop behind the drawer) */
+  .sidebar-scrim {
+    display: block;
+    position: fixed;
+    inset: 73px 0 0 0;
+    z-index: 905;
+    background: rgba(0, 0, 0, 0.45);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+  body.sidebar-collapsed .sidebar-scrim {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  body:not(.sidebar-collapsed) .sidebar-scrim {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
   .content { padding: 24px 18px 60px; }
   #globalSearch { width: 180px; }
   .hero { padding: 32px 24px; }
@@ -789,4 +852,7 @@ body.sidebar-collapsed .floating-sidebar-toggle {
   .topic-body { padding: 8px 18px 20px; }
   .detail-block { padding: 16px 16px 18px; }
   pre { padding: 16px 14px; }
+
+  /* Floating toggle: nudge inward on mobile */
+  .floating-sidebar-toggle { left: 16px; bottom: 20px; }
 }
