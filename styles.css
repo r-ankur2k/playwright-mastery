@@ -369,6 +369,12 @@ body.sidebar-collapsed .sidebar {
   min-width: 0;  /* prevent grid overflow */
 }
 
+/* When the sidebar is collapsed, let the content auto-resize to fill
+   the freed-up space instead of staying capped at 1180px. */
+body.sidebar-collapsed .content {
+  max-width: 100%;
+}
+
 /* Hero */
 .hero {
   position: relative;
