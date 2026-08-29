@@ -9,6 +9,8 @@
 [![License](https://img.shields.io/badge/license-MIT-yellow)](#-license)
 [![Made with ❤️](https://img.shields.io/badge/made%20with-%E2%9D%A4%EF%B8%8F-red)](#)
 
+**🌐 [Live Website](https://r-ankur2k.github.io/playwright-mastery/)**
+
 </div>
 
 ---
@@ -61,6 +63,10 @@ Each topic card is structured around three color-coded pillars designed for real
 ---
 
 ## 🚀 Getting Started
+
+🌐 **Try it live**: [https://r-ankur2k.github.io/playwright-mastery/](https://r-ankur2k.github.io/playwright-mastery/)
+
+Or run it locally:
 
 ```bash
 # Clone the repository
